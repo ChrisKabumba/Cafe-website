@@ -1,23 +1,24 @@
-# from models import Cafe, db
+from models import User, db
 from forms import CreateCafeForm
 from flask import Flask, render_template, redirect, url_for, flash
 from flask_bootstrap import Bootstrap5
 from loadotenv import load_env
 import requests
 import os
-
-CAFE_ENDPOINT = 'http://127.0.0.1:5000/'
+# Flask login for user auth and adding, deleting, ...
 
 load_env()
 
+CAFE_ENDPOINT = os.environ.get("CAFE_ENDPOINT")
+
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
-# app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("DATABASE_URI", "sqlite:///cafes.db")
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("DATABASE_URI", "sqlite:///users.db")
 Bootstrap5(app)
-# db.init_app(app)
+db.init_app(app)
 
-# with app.app_context():
-#     db.create_all()
+with app.app_context():
+    db.create_all()
 
 @app.route('/')
 def index():
