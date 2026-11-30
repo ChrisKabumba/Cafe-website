@@ -1,0 +1,24 @@
+{% include 'header.html' %}
+<table class="table table-dark table-striped">
+    <thead>
+        <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Map</th>
+            <th scope="col">Location</th>
+            <th scope="col">Coffee Price</th>
+            <th scope="col">Details</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cafe in cafes %}
+        <tr>
+            <td>{{ cafe.name }}</th>
+            <td><a href="{{ cafe.map_url }}" target="_blank">Location</a></td>
+            <td>{{ cafe.location }}</td>
+            <td>{{ cafe.coffee_price }}</td>
+            <td><a href="{{ url_for('show_cafe', id=cafe.id) }}" target="_self">See details</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% include 'footer.html' %}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caffe website</title>
+    {% block styles %}
+        <!-- Bootstrap CSS -->
+        {{ bootstrap.load_css() }}
+    {% endblock %}
+    <link rel='stylesheet' href="{{ url_for('static', filename='css/main_css.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar navbar-light bg-light">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                <img src="{{ url_for('static', filename='assets/logo.svg')}} " alt="" width="30" height="24" class="d-inline-block align-text-top">
+                Find your cafe
+                </a>
+            </div>
+        </nav>

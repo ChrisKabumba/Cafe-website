@@ -1,0 +1,23 @@
+{% include 'header.html' %}
+<!-- Image -->
+<div class="container-sm">
+    <img src="{{ cafe.img_url }}" class="img-fluid" alt="A cafe in {{ cafe.location }}">
+</div>
+
+<!-- Table -->
+<div class="row"><h3>{{ cafe.name }}</h3></div>
+<div class="row"><a href="{{ cafe.map_url }}" target="_blank">🗺️Click here to view location in another tab</a></div>
+<div class="row">
+    <div class="col">
+        <div class="row">Call: {{ cafe.can_take_calls }}</div>
+        <div class="row">Sockets: {{ cafe.has_sockets }}</div>
+        <div class="row">WiFi: {{ cafe.has_wifi }}</div>
+        <div class="row">Toilet: {{ cafe.has_toilet }}</div>
+    </div>
+    <div class="col">
+        <div class="row">📍Location: {{ cafe.location }}</div>
+        <div class="row">Seats: {{ cafe.seats }}</div>
+        <div class="row">Price: {{ cafe.coffee_price }}</div>
+    </div>
+</div>
+{% include 'footer.html' %}

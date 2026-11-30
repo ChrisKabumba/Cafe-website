@@ -1,0 +1,8 @@
+        </div>
+    {% block scripts %}
+        <!-- Optional JavaScript -->
+        {{ bootstrap.load_js() }}
+    {% endblock %}
+    <link rel="script" href="{{ url_for('static', filename='js/main_js.js') }}">
+</body>
+</html>

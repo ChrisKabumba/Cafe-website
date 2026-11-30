@@ -1,0 +1,14 @@
+{% from 'bootstrap5/form.html' import render_form %}
+{% include 'header.html' %}
+
+{% with messages = get_flashed_messages(with_categories=True) %}
+    {% if messages %}
+        {% for (message, category) in messages %}
+        <p class="flash">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+{{ render_form(form) }}
+
+{% include 'footer.html' %}
