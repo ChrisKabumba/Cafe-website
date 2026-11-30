@@ -8,5 +8,5 @@ class Base(DeclarativeBase):
 
 db = SQLAlchemy(model_class=Base)
 
-class User(db.Model, UserMixin):
-    __tablename__ = "user"
+# class User(db.Model, UserMixin):
+#     __tablename__ = "user"
